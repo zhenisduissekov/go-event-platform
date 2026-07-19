@@ -186,3 +186,4 @@ deployments/    prometheus + grafana provisioning
 scripts/        smoke.sh
 docs/           design review, ADRs, demo
 ```
+# -go-event-platform
