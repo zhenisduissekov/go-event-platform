@@ -1,0 +1,73 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "graphTooltip": 0,
+  "schemaVersion": 39,
+  "title": "Event Platform",
+  "tags": ["event-platform"],
+  "time": { "from": "now-15m", "to": "now" },
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Events created (total)",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "events_created_total", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" } } }
+    },
+    {
+      "type": "stat",
+      "title": "Events processed (total)",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "events_processed_total", "refId": "A" }]
+    },
+    {
+      "type": "stat",
+      "title": "Retries scheduled (total)",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "events_retried_total", "refId": "A" }]
+    },
+    {
+      "type": "stat",
+      "title": "Dead-lettered (total)",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "events_dead_letter_total", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Event throughput (per-second)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "targets": [
+        { "expr": "rate(events_processed_total[1m])", "legendFormat": "processed", "refId": "A" },
+        { "expr": "rate(events_retried_total[1m])", "legendFormat": "retried", "refId": "B" },
+        { "expr": "rate(events_dead_letter_total[1m])", "legendFormat": "dead_letter", "refId": "C" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Processing latency (p95)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(event_processing_duration_seconds_bucket[5m]))", "legendFormat": "p95", "refId": "A" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Publisher activity (per-second)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "targets": [
+        { "expr": "rate(scheduler_published_total[1m])", "legendFormat": "published", "refId": "A" },
+        { "expr": "rate(scheduler_due_events_total[1m])", "legendFormat": "due", "refId": "B" },
+        { "expr": "rate(scheduler_publish_failed_total[1m])", "legendFormat": "publish_failed", "refId": "C" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker in-flight events",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "targets": [
+        { "expr": "worker_inflight_events", "legendFormat": "inflight", "refId": "A" }
+      ]
+    }
+  ]
+}
